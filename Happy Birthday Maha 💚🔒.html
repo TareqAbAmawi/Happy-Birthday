@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Happy Birthday, My Acushla ❤️</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #120916;
+    color: white;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: max(20px, env(safe-area-inset-top))
+             max(18px, env(safe-area-inset-right))
+             max(20px, env(safe-area-inset-bottom))
+             max(18px, env(safe-area-inset-left));
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255, 92, 143, .25), transparent 32%),
+      radial-gradient(circle at 85% 80%, rgba(181, 75, 255, .22), transparent 35%),
+      linear-gradient(145deg, #120916, #291025 55%, #160b1d);
+  }
+
+  .card {
+    width: min(100%, 560px);
+    position: relative;
+    padding: 42px 25px 30px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 30px;
+    background: rgba(255,255,255,.075);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 25px 80px rgba(0,0,0,.4);
+    overflow: hidden;
+  }
+
+  .glow {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255, 78, 133, .18);
+    filter: blur(35px);
+    top: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cake {
+    font-size: 62px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(255,110,150,.25));
+  }
+
+  h1 {
+    margin: 14px 0 6px;
+    font-size: clamp(34px, 9vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -1.5px;
+    background: linear-gradient(90deg, #fff, #ffb4ce, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+  }
+
+  .acushla {
+    margin: 8px 0 18px;
+    color: #ffb5d0;
+    font-size: clamp(21px, 5vw, 28px);
+    font-weight: 600;
+  }
+
+  .name {
+    color: rgba(255,255,255,.72);
+    font-size: 16px;
+    letter-spacing: .5px;
+    margin-top: -10px;
+    margin-bottom: 18px;
+  }
+
+  .intro {
+    color: rgba(255,255,255,.82);
+    line-height: 1.7;
+    font-size: 16px;
+    max-width: 440px;
+    margin: 0 auto 25px;
+  }
+
+  button {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 15px 24px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff4f88, #c24bff);
+    box-shadow: 0 10px 28px rgba(255,79,136,.3);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  button:active {
+    transform: scale(.96);
+    box-shadow: 0 5px 15px rgba(255,79,136,.25);
+  }
+
+  .message {
+    display: none;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+    transition: max-height .8s ease, opacity .6s ease, margin .6s ease;
+  }
+
+  .message.show {
+    display: block;
+    max-height: 1200px;
+    opacity: 1;
+    margin-top: 25px;
+  }
+
+  .message-box {
+    padding: 22px 19px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.11);
+    color: rgba(255,255,255,.9);
+    line-height: 1.75;
+    font-size: 16px;
+  }
+
+  .signature {
+    margin-top: 16px;
+    color: #ffb5d0;
+    font-weight: 700;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: rise linear forwards;
+    z-index: 10;
+  }
+
+  .butterfly {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    z-index: 15;
+    animation: flutter linear forwards;
+  }
+
+  .confetti {
+    position: fixed;
+    top: -15px;
+    width: 8px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 20;
+    animation: fall linear forwards;
+  }
+
+  .footer {
+    margin-top: 23px;
+    color: rgba(255,255,255,.45);
+    font-size: 12px;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-9px) rotate(2deg); }
+  }
+
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
+  @keyframes rise {
+    to {
+      transform: translateY(-110svh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes flutter {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(var(--drift), 55svh, 0) scale(1.15) rotate(15deg);
+    }
+    100% {
+      transform: translate3d(calc(var(--drift) * 1.5), 110svh, 0) scale(0.9) rotate(-15deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fall {
+    to {
+      transform: translate3d(var(--drift), 110svh, 0) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <div class="glow"></div>
+
+  <div class="cake">🎂</div>
+
+  <h1>Happy Birthday!</h1>
+  <div class="acushla">My Acushla ❤️</div>
+  <div class="name">Maha A. Omari</div>
+
+  <p class="intro">
+    Today is all about celebrating the beautiful person you are.
+    I hope your day is filled with smiles, love, little surprises,
+    and everything that makes your heart happy.
+  </p>
+
+  <button id="surpriseBtn" type="button">Open your surprise 💌</button>
+
+  <div class="message" id="message">
+    <div class="message-box">
+      To my Acushla,<br><br>
+      Happy Birthday to someone who makes the world feel a little
+      warmer and brighter just by being in it. ❤️<br><br>
+      I hope this new year of your life brings you beautiful memories,
+      peaceful moments, big dreams, and countless reasons to smile.
+      You deserve all the happiness in the world.<br><br>
+      And always remember this: I am here with you, supporting you,
+      believing in you, and standing beside you through every moment.
+      When the world feels heavy and it seems to lean against you,
+      lean on me. When fear finds its way into your heart, come to me
+      and find your refuge in my arms. You never have to face the hard
+      moments alone. I want to be the person you can trust, the place
+      where you can feel safe, and the heart that stays beside yours.<br><br>
+      Stay amazing, stay you, and never forget how deeply loved you are. ✨
+      <div class="signature">With all my love ❤️</div>
+    </div>
+  </div>
+
+  <div class="footer">Made with ❤️ just for you</div>
+</main>
+
+<script>
+  const btn = document.getElementById("surpriseBtn");
+  const message = document.getElementById("message");
+
+  function heart() {
+    const el = document.createElement("div");
+    el.className = "heart";
+    el.textContent = ["❤️","💗","💕","💖","💘"][Math.floor(Math.random()*5)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (18 + Math.random() * 22) + "px";
+    el.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 8500);
+  }
+
+  function butterfly() {
+    const el = document.createElement("div");
+    el.className = "butterfly";
+    el.textContent = ["🦋❤️", "🦋💕", "🦋💖", "🦋"][Math.floor(Math.random()*4)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (22 + Math.random() * 18) + "px";
+    el.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+    el.style.animationDuration = (5 + Math.random() * 3) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 8000);
+  }
+
+  function confetti() {
+    const el = document.createElement("div");
+    el.className = "confetti";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+    el.style.animationDuration = (2.5 + Math.random() * 2.5) + "s";
+    el.style.transform = "rotate(" + Math.random()*360 + "deg)";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  }
+
+  function celebration() {
+    for (let i = 0; i < 35; i++) {
+      setTimeout(confetti, i * 35);
+    }
+    for (let i = 0; i < 15; i++) {
+      setTimeout(heart, i * 120);
+    }
+    for (let i = 0; i < 12; i++) {
+      setTimeout(butterfly, i * 150);
+    }
+  }
+
+  btn.addEventListener("click", () => {
+    message.classList.add("show");
+    celebration();
+  });
+
+  setInterval(heart, 1400);
+</script>
+</body>
+</html>
